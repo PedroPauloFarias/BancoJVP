@@ -52,7 +52,7 @@ public abstract class ContaBancaria {
             this.transacoes.add("Transferencia para a conta: " + destino.getNumero() + " no valor: " + valor);
             return true;
         }
-        this.transacoes.add("Tentativa de transferencia falhou: "+ valor);
+        this.transacoes.add("Tentativa de transferencia falhou: " + valor);
         return false;
     }
 
