@@ -150,7 +150,6 @@ Banco
 
 # 📊 Diagrama UML
 
-<img width="2807" height="2658" alt="mermaid-diagram" src="https://github.com/user-attachments/assets/0ec5aac6-43d1-41f4-894d-70fc75679705" />
 
 ```mermaid
 classDiagram
