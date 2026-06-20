@@ -1,4 +1,9 @@
 package model;
 
-public class TipoTransacao {
+public enum TipoTransacao {
+    DEPOSITO,
+    SAQUE,
+    PIX,
+    BOLETO,
+    TRANFERENCIA;
 }
