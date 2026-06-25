@@ -56,12 +56,12 @@ public class Main {
                     int tipoConta = scanner.nextInt();
                     scanner.nextLine();
                     if (tipoConta == 1) {
-                        String numGerado = String.valueOf(contaBancarias.size() + 1);
+                        String numGerado = String.format("%05d", contaBancarias.size() + 1);
                         ContaCorrente contaCorrente = new ContaCorrente(numGerado, 0.0, clienteEncontrado, 200.0);
                         contaBancarias.add(contaCorrente);
                         exibirContaCorrente(numGerado);
                     } else {
-                        String numGerado = String.valueOf(contaBancarias.size() + 1);
+                        String numGerado = String.format("%05d", contaBancarias.size() + 1);
                         ContaPoupanca contaPoupanca = new ContaPoupanca(numGerado, 0.0, clienteEncontrado);
                         contaBancarias.add(contaPoupanca);
                         exibirContaPoupanca(numGerado);
@@ -69,6 +69,27 @@ public class Main {
                     break;
                 case 3:
 
+                    System.out.println("Depósito");
+                    System.out.println("Digite o número da conta: ");
+                    String numeroDaConta = scanner.nextLine();
+
+                    ContaBancaria contaEncontrada = null;
+                    double deposito = 0;
+
+                    for (ContaBancaria c : contaBancarias) {
+                        if (c.getNumero().equals(numeroDaConta)) {
+                            contaEncontrada = c;
+                            System.out.println("conta encontrada");
+                            System.out.println("Digite o valor do depósito: ");
+                            deposito = scanner.nextDouble();
+                            System.out.println("valor depositado " + deposito);
+                            break;
+                        }
+                    }
+                    if (contaEncontrada == null) {
+                        System.out.println("nao achei nda");
+                        break;
+                    }
                     break;
                 case 4:
                     break;
@@ -126,7 +147,7 @@ public class Main {
                 
                 Banco: 001
                 Agência: 0001
-                Conta:0000%s
+                Conta: %s
                 """, numeroConta);
     }
 
@@ -136,7 +157,7 @@ public class Main {
                 
                 Banco: 001
                 Agência: 0001
-                Conta: 0000%s
+                Conta: %s
                 """, numeroConta);
     }
 }
